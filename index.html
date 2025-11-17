@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information System</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="time-display" id="currentTime">Loading time...</div>
+            <h1>Student Information System</h1>
+            <p class="subtitle">Capture student data with camera and export to Excel</p>
+        </header>
+        
+        <div class="dashboard">
+            <div class="stat-card">
+                <div class="stat-label">Students Registered Today</div>
+                <div class="stat-value" id="entriesCount">0</div>
+                <div class="stat-label">student records</div>
+            </div>
+            <div class="stat-card timer">
+                <div class="stat-label">Next Export Available In</div>
+                <div class="stat-value" id="countdown">24:00:00</div>
+                <div class="stat-label">hours : minutes : seconds</div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>How It Works</h3>
+            <p>1. Add student records throughout the day - they're automatically saved in your browser</p>
+            <p>2. Use camera or gallery to capture student photos</p>
+            <p>3. View all accumulated student records in the table below</p>
+            <p>4. Export all data to Excel once every 24 hours</p>
+        </div>
+        
+        <div class="card">
+            <h2>Add New Student Record</h2>
+            <form id="studentForm">
+                <div class="form-section">
+                    <h3 class="section-title">Student Personal Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName" class="required">First Name</label>
+                            <input type="text" id="firstName" name="firstName" placeholder="Enter first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="middleName">Middle Name</label>
+                            <input type="text" id="middleName" name="middleName" placeholder="Enter middle name">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName" class="required">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Enter last name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dateOfBirth" class="required">Date of Birth</label>
+                            <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender" class="required">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="nationality">Nationality</label>
+                            <input type="text" id="nationality" name="nationality" placeholder="Enter nationality">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Home Address</label>
+                        <textarea id="address" name="address" placeholder="Enter complete home address"></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3 class="section-title">Parent/Guardian Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="parentFirstName" class="required">Parent First Name</label>
+                            <input type="text" id="parentFirstName" name="parentFirstName" placeholder="Enter parent's first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="parentLastName" class="required">Parent Last Name</label>
+                            <input type="text" id="parentLastName" name="parentLastName" placeholder="Enter parent's last name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="parentEmail">Parent Email</label>
+                            <input type="email" id="parentEmail" name="parentEmail" placeholder="Enter parent's email">
+                        </div>
+                        <div class="form-group">
+                            <label for="parentPhone" class="required">Parent Phone</label>
+                            <input type="tel" id="parentPhone" name="parentPhone" placeholder="Enter parent's phone number" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="parentAddress">Parent Address (if different)</label>
+                        <textarea id="parentAddress" name="parentAddress" placeholder="Enter parent's address"></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3 class="section-title">Academic Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="course" class="required">Course/Program</label>
+                            <input type="text" id="course" name="course" placeholder="Enter course/program" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="class" class="required">Class</label>
+                            <input type="text" id="class" name="class" placeholder="Enter class" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="admissionDate">Admission Date</label>
+                            <input type="date" id="admissionDate" name="admissionDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="studentId">Student ID</label>
+                            <input type="text" id="studentId" name="studentId" placeholder="Enter student ID">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3 class="section-title">Student Photo</h3>
+                    
+                    <div class="photo-options">
+                        <div class="photo-option">
+                            <button type="button" class="btn btn-block" id="cameraBtn">Use Camera</button>
+                        </div>
+                        <div class="photo-option">
+                            <button type="button" class="btn btn-block" id="galleryBtn">Choose from Gallery</button>
+                            <input type="file" id="galleryInput" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <div class="camera-container">
+                        <video id="cameraPreview" autoplay playsinline></video>
+                        <div class="camera-controls" id="cameraControls" style="display: none;">
+                            <button type="button" class="btn btn-success" id="captureBtn">Capture Photo</button>
+                            <button type="button" class="btn btn-warning" id="retakeBtn">Retake</button>
+                            <button type="button" class="btn btn-danger" id="closeCameraBtn">Close Camera</button>
+                        </div>
+                    </div>
+                    
+                    <div class="image-preview" id="imagePreview"></div>
+                </div>
+                
+                <button type="button" class="btn btn-block" id="addStudentBtn">Add Student Record</button>
+            </form>
+        </div>
+        
+        <div class="card">
+            <h2>Accumulated Student Records <span id="entriesBadge" class="badge">0</span></h2>
+            
+            <div id="entriesContainer">
+                <div class="empty-state" id="emptyState">
+                    <i>📋</i>
+                    <h3>No student records yet</h3>
+                    <p>Add your first student record using the form above</p>
+                </div>
+                
+                <table class="entries-table" id="entriesTable" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Date of Birth</th>
+                            <th>Parent Name</th>
+                            <th>Course</th>
+                            <th>Class</th>
+                            <th>Details</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="entriesTableBody">
+                        <!-- Student records will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="margin-top: 20px; text-align: center;">
+                <button class="btn btn-success" id="exportBtn">Export All to Excel</button>
+                <button class="btn btn-danger" id="clearBtn">Clear All Records</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Student Information System &copy; 2023 | All data is stored locally in your browser</p>
+        </footer>
+    </div>
+<script src="main.js"></script>
+</body>
+</html>
